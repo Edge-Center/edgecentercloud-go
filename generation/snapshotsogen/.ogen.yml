@@ -1,0 +1,15 @@
+# ogen config: https://ogen.dev/docs/config
+#
+# Operations are selected from the full spec snapshot by path_regex: ogen
+# has no tag filtering, but resource paths are regular (/v1/<resource>/...),
+# so one regex per generated package is the whole selection logic.
+generator:
+  filters:
+    path_regex: "^/v1/snapshots/.*"
+  features:
+    enable:
+      - paths/client
+      - client/request/options
+      - ogen/otel
+      - ogen/unimplemented
+    disable_all: true
