@@ -1,0 +1,21 @@
+package: snapshotgen
+generate:
+  models: true
+  client: true
+output: snapshot.gen.go
+compatibility:
+  # The models are used only to decode API responses: required+readOnly
+  # fields are always present on the wire, so they must not be pointers
+  # (oapi-codegen's default marks readOnly fields as pointers, see
+  # oapi-codegen issue #604).
+  disable-required-readonly-as-pointer: true
+output-options:
+  # Spec fields typed [T, null] (CreateSnapshotSchema.description) become
+  # nullable.Nullable[T]: an unset field is omitted instead of serialized as
+  # JSON null, matching the legacy wire format.
+  nullable-type: true
+  include-tags:
+    - Snapshots
+  exclude-tags:
+    - Internal
+    - Resellers
